@@ -1,23 +1,18 @@
 package com.example.springbootdemo.dto;
 
-public class AuthResponse {
-    private String token;
-    private String email;
-    private String message;
+import com.example.springbootdemo.entity.User;
 
-    public AuthResponse(String token, String email, String message) {
-        this.token = token;
-        this.email = email;
-        this.message = message;
-    }
+public record AuthResponse(
+        String message,
+        String token,
+        String tokenType,
+        Long userId,
+        String fullName,
+        String username,
+        String email) {
 
-    public String getToken() {
-        return token;
-    }
-    public String getEmail() {
-        return email;
-    }
-    public String getMessage() {
-        return message;
+    public static AuthResponse of(User u, String token) {
+        return new AuthResponse("Login successful. Welcome, " + u.getFullName() + "!",
+                token, "Bearer", u.getId(), u.getFullName(), u.getUsername(), u.getEmail());
     }
 }

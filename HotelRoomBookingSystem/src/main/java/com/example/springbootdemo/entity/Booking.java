@@ -30,6 +30,9 @@ public class Booking {
     @Column(nullable = false)
     private LocalDate checkOutDate;
 
+    @Column(nullable = false, columnDefinition = "int default 1")
+    private Integer guests;
+
     @Column(nullable = false)
     private String userEmail;
 }
